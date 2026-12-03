@@ -37,7 +37,11 @@ module.exports = async (req, res) => {
             });
         }
 
-        const token = jwt.sign({ email: user.email }, process.env.JWT_SECRET, { expiresIn: '60s' });
+        const token = jwt.sign({ email: user.email }, process.env.JWT_SECRET, {
+            expiresIn: '60s',
+            issuer: 'pengguna',
+            audience: ['gateway', 'product']
+        });
 
         return res.status(200).json({
             status: "success",
